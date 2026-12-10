@@ -1,0 +1,11 @@
+# Audit output contains your org's data - never commit it
+debt-audit/
+debt-audit-*/
+audit-src/
+.sf/
+.sfdx/
+.mcp.json
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

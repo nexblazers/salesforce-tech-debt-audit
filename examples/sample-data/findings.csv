@@ -1,0 +1,120 @@
+finding_id,rule_id,severity,category,object,component_type,component_name,detail,evidence_file,suggested_action,effort,owner
+FD-0001,F1,H,Fields,Opportunity,CustomField,Opportunity.Legacy_Field_0__c,"0.0% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0002,F1,H,Fields,Invoice__c,CustomField,Invoice__c.Legacy_Field_1__c,"0.1% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0003,F1,H,Fields,Account,CustomField,Account.Legacy_Field_2__c,"0.2% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0004,F1,H,Fields,Lead,CustomField,Lead.Legacy_Field_3__c,"0.3% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0005,F1,H,Fields,Account,CustomField,Account.Legacy_Field_4__c,"0.4% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0006,F1,H,Fields,Case,CustomField,Case.Legacy_Field_5__c,"0.5% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0007,F1,H,Fields,Case,CustomField,Case.Legacy_Field_6__c,"0.6% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0008,F1,H,Fields,Case,CustomField,Case.Legacy_Field_7__c,"0.7% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0009,F1,H,Fields,Case,CustomField,Case.Legacy_Field_8__c,"0.8% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0010,F1,H,Fields,Opportunity,CustomField,Opportunity.Legacy_Field_9__c,"0.9% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0011,F1,H,Fields,Account,CustomField,Account.Legacy_Field_10__c,"0.10% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0012,F1,H,Fields,Case,CustomField,Case.Legacy_Field_11__c,"0.11% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0013,F1,H,Fields,Account,CustomField,Account.Legacy_Field_12__c,"0.12% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0014,F1,H,Fields,Case,CustomField,Case.Legacy_Field_13__c,"0.13% filled, 0 dependencies, created 2019",raw/field_fill_rate.csv,"Hide from layouts, then review for deletion",S,Admin User
+FD-0015,F2,M,Fields,Case,CustomField,Case.Old_Info_0__c,1% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0016,F2,M,Fields,Case,CustomField,Case.Old_Info_1__c,3% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0017,F2,M,Fields,Opportunity,CustomField,Opportunity.Old_Info_2__c,1% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0018,F2,M,Fields,Lead,CustomField,Lead.Old_Info_3__c,1% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0019,F2,M,Fields,Account,CustomField,Account.Old_Info_4__c,1% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0020,F2,M,Fields,Account,CustomField,Account.Old_Info_5__c,4% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0021,F2,M,Fields,Opportunity,CustomField,Opportunity.Old_Info_6__c,4% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0022,F2,M,Fields,Account,CustomField,Account.Old_Info_7__c,2% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0023,F2,M,Fields,Case,CustomField,Case.Old_Info_8__c,4% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0024,F2,M,Fields,Opportunity,CustomField,Opportunity.Old_Info_9__c,3% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0025,F2,M,Fields,Opportunity,CustomField,Opportunity.Old_Info_10__c,2% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0026,F2,M,Fields,Case,CustomField,Case.Old_Info_11__c,3% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0027,F2,M,Fields,Account,CustomField,Account.Old_Info_12__c,4% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0028,F2,M,Fields,Account,CustomField,Account.Old_Info_13__c,2% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0029,F2,M,Fields,Lead,CustomField,Lead.Old_Info_14__c,1% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0030,F2,M,Fields,Lead,CustomField,Lead.Old_Info_15__c,4% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0031,F2,M,Fields,Opportunity,CustomField,Opportunity.Old_Info_16__c,3% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0032,F2,M,Fields,Lead,CustomField,Lead.Old_Info_17__c,4% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0033,F2,M,Fields,Case,CustomField,Case.Old_Info_18__c,1% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0034,F2,M,Fields,Case,CustomField,Case.Old_Info_19__c,2% filled,raw/field_fill_rate.csv,Confirm with owner,S,Admin User
+FD-0035,A1,H,Automation,Opportunity,WorkflowRule,Opportunity_Update_Status_WF,Active Workflow Rule,metadata/workflows,Migrate to record-triggered Flow,M,Admin User
+FD-0036,A2,H,Automation,Opportunity,ProcessBuilder,Opportunity_Process,Active Process Builder,raw/flows.csv,Migrate to Flow,M,Admin User
+FD-0037,A1,H,Automation,Lead,WorkflowRule,Lead_Update_Status_WF,Active Workflow Rule,metadata/workflows,Migrate to record-triggered Flow,M,Admin User
+FD-0038,A2,H,Automation,Lead,ProcessBuilder,Lead_Process,Active Process Builder,raw/flows.csv,Migrate to Flow,M,Admin User
+FD-0039,A1,H,Automation,Case,WorkflowRule,Case_Update_Status_WF,Active Workflow Rule,metadata/workflows,Migrate to record-triggered Flow,M,Admin User
+FD-0040,A2,H,Automation,Case,ProcessBuilder,Case_Process,Active Process Builder,raw/flows.csv,Migrate to Flow,M,Admin User
+FD-0041,A1,H,Automation,Account,WorkflowRule,Account_Update_Status_WF,Active Workflow Rule,metadata/workflows,Migrate to record-triggered Flow,M,Admin User
+FD-0042,A2,H,Automation,Account,ProcessBuilder,Account_Process,Active Process Builder,raw/flows.csv,Migrate to Flow,M,Admin User
+FD-0043,A6,H,Automation,Opportunity,Object,Opportunity,2 triggers + 3 flows + 1 PB + 2 WF active,raw/x.csv,Consolidate into one trigger framework + flows,L,Admin User
+FD-0044,A7,H,Automation,Opportunity,ApexTrigger,"OppTrigger, OpportunityTrigger2",2 active triggers,raw/x.csv,Merge into one handler,M,Admin User
+FD-0045,A4,L,Automation,,Flow,Lead_Assign_0,11 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0046,A4,L,Automation,,Flow,Lead_Assign_1,12 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0047,A4,L,Automation,,Flow,Lead_Assign_2,13 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0048,A4,L,Automation,,Flow,Lead_Assign_3,14 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0049,A4,L,Automation,,Flow,Lead_Assign_4,15 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0050,A4,L,Automation,,Flow,Lead_Assign_5,16 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0051,A4,L,Automation,,Flow,Lead_Assign_6,17 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0052,A4,L,Automation,,Flow,Lead_Assign_7,18 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0053,A4,L,Automation,,Flow,Lead_Assign_8,19 old versions,raw/x.csv,Delete obsolete versions,S,Admin User
+FD-0054,C1,H,Code,,ApexClass,LegacyCtrl0,API v28.0,raw/apex_classes.csv,Upgrade API version and retest,M,Admin User
+FD-0055,C1,H,Code,,ApexClass,LegacyCtrl1,API v29.0,raw/apex_classes.csv,Upgrade API version and retest,M,Admin User
+FD-0056,C1,H,Code,,ApexClass,LegacyCtrl2,API v30.0,raw/apex_classes.csv,Upgrade API version and retest,M,Admin User
+FD-0057,C1,H,Code,,ApexClass,LegacyCtrl3,API v31.0,raw/apex_classes.csv,Upgrade API version and retest,M,Admin User
+FD-0058,C1,H,Code,,ApexClass,LegacyCtrl4,API v32.0,raw/apex_classes.csv,Upgrade API version and retest,M,Admin User
+FD-0059,C1,H,Code,,ApexClass,LegacyCtrl5,API v33.0,raw/apex_classes.csv,Upgrade API version and retest,M,Admin User
+FD-0060,C3,M,Code,,ApexClass,Service0,40% coverage,raw/x.csv,Add tests,M,Admin User
+FD-0061,C3,M,Code,,ApexClass,Service1,43% coverage,raw/x.csv,Add tests,M,Admin User
+FD-0062,C3,M,Code,,ApexClass,Service2,46% coverage,raw/x.csv,Add tests,M,Admin User
+FD-0063,C3,M,Code,,ApexClass,Service3,49% coverage,raw/x.csv,Add tests,M,Admin User
+FD-0064,C3,M,Code,,ApexClass,Service4,52% coverage,raw/x.csv,Add tests,M,Admin User
+FD-0065,C3,M,Code,,ApexClass,Service5,55% coverage,raw/x.csv,Add tests,M,Admin User
+FD-0066,C3,M,Code,,ApexClass,Service6,58% coverage,raw/x.csv,Add tests,M,Admin User
+FD-0067,C3,M,Code,,ApexClass,Service7,61% coverage,raw/x.csv,Add tests,M,Admin User
+FD-0068,C5,H,Code,,ApexClass,QuoteHelper,Hardcoded Id '0015g00000XyZabAAB' line 42,raw/code_scan.csv,Use Custom Metadata,S,Admin User
+FD-0069,C6,H,Code,,ApexClass,CaseRouter,SOQL inside for loop line 88,raw/x.csv,Bulkify,M,Admin User
+FD-0070,R1,L,Reports & UI,,Report,Old Report 0,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0071,R1,L,Reports & UI,,Report,Old Report 1,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0072,R1,L,Reports & UI,,Report,Old Report 2,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0073,R1,L,Reports & UI,,Report,Old Report 3,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0074,R1,L,Reports & UI,,Report,Old Report 4,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0075,R1,L,Reports & UI,,Report,Old Report 5,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0076,R1,L,Reports & UI,,Report,Old Report 6,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0077,R1,L,Reports & UI,,Report,Old Report 7,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0078,R1,L,Reports & UI,,Report,Old Report 8,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0079,R1,L,Reports & UI,,Report,Old Report 9,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0080,R1,L,Reports & UI,,Report,Old Report 10,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0081,R1,L,Reports & UI,,Report,Old Report 11,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0082,R1,L,Reports & UI,,Report,Old Report 12,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0083,R1,L,Reports & UI,,Report,Old Report 13,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0084,R1,L,Reports & UI,,Report,Old Report 14,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0085,R1,L,Reports & UI,,Report,Old Report 15,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0086,R1,L,Reports & UI,,Report,Old Report 16,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0087,R1,L,Reports & UI,,Report,Old Report 17,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0088,R1,L,Reports & UI,,Report,Old Report 18,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0089,R1,L,Reports & UI,,Report,Old Report 19,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0090,R1,L,Reports & UI,,Report,Old Report 20,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0091,R1,L,Reports & UI,,Report,Old Report 21,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0092,R1,L,Reports & UI,,Report,Old Report 22,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0093,R1,L,Reports & UI,,Report,Old Report 23,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0094,R1,L,Reports & UI,,Report,Old Report 24,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0095,R1,L,Reports & UI,,Report,Old Report 25,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0096,R1,L,Reports & UI,,Report,Old Report 26,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0097,R1,L,Reports & UI,,Report,Old Report 27,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0098,R1,L,Reports & UI,,Report,Old Report 28,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0099,R1,L,Reports & UI,,Report,Old Report 29,Not run since 2023,raw/x.csv,Archive,S,Admin User
+FD-0100,R3,L,Reports & UI,,CustomLabel,Label_0,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0101,R3,L,Reports & UI,,CustomLabel,Label_1,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0102,R3,L,Reports & UI,,CustomLabel,Label_2,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0103,R3,L,Reports & UI,,CustomLabel,Label_3,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0104,R3,L,Reports & UI,,CustomLabel,Label_4,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0105,R3,L,Reports & UI,,CustomLabel,Label_5,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0106,R3,L,Reports & UI,,CustomLabel,Label_6,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0107,R3,L,Reports & UI,,CustomLabel,Label_7,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0108,R3,L,Reports & UI,,CustomLabel,Label_8,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0109,R3,L,Reports & UI,,CustomLabel,Label_9,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0110,R3,L,Reports & UI,,CustomLabel,Label_10,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0111,R3,L,Reports & UI,,CustomLabel,Label_11,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
+FD-0112,S1,M,Security,,PermissionSet,PS_Temp_0,0 active assignments,raw/x.csv,Remove,S,Admin User
+FD-0113,S1,M,Security,,PermissionSet,PS_Temp_1,0 active assignments,raw/x.csv,Remove,S,Admin User
+FD-0114,S1,M,Security,,PermissionSet,PS_Temp_2,0 active assignments,raw/x.csv,Remove,S,Admin User
+FD-0115,S1,M,Security,,PermissionSet,PS_Temp_3,0 active assignments,raw/x.csv,Remove,S,Admin User
+FD-0116,S1,M,Security,,PermissionSet,PS_Temp_4,0 active assignments,raw/x.csv,Remove,S,Admin User
+FD-0117,S3,M,Security,,User,34 users,No login in 90+ days,raw/x.csv,Freeze or reassign licences,S,Admin User
+FD-0118,S4,H,Security,,CronTrigger,Nightly_Sync_Job,Scheduled job owned by inactive user,raw/x.csv,Reassign to integration user,S,Admin User
+FD-0119,ST1,M,Storage,,Attachment,Attachments,"12,450 legacy Attachments (3.1 GB)",raw/x.csv,Migrate to Files,S,Admin User

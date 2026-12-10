@@ -1,0 +1,6 @@
+---
+description: NexBlazers Salesforce Tech Debt Audit - follow the playbook when asked to audit a Salesforce org
+alwaysApply: false
+---
+When the user asks to audit a Salesforce org, read and follow @salesforce-tech-debt-audit.md exactly.
+Read-only: never deploy, delete or update anything in the org. Build the PDF with `python3 scripts/build_report.py debt-audit`.

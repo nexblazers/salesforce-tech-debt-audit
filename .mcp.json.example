@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Salesforce DX": {
+      "command": "npx",
+      "args": ["-y", "@salesforce/mcp@latest", "--orgs", "myorg", "--toolsets", "orgs,data,metadata"]
+    }
+  }
+}
