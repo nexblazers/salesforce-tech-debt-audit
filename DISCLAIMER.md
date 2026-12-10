@@ -15,7 +15,7 @@ The playbook, scripts and reports are provided **"as is" and "as available"**, w
 To the maximum extent permitted by applicable law, NexBlazers, its authors and contributors are not liable for any direct, indirect, incidental, special or consequential loss or damage — including data loss, downtime, failed deployments, business interruption or lost revenue — arising from the use of, or reliance on, the playbook, scripts or reports.
 
 ## 5. Your responsibility for changes
-The audit is designed to be read-only, but you control the AI tool and approve the commands it runs. Any change you make based on a report is your decision and your responsibility. "Deletion candidates" are **not** confirmed as unused: integrations, reports, formulas, dynamic code and external systems may depend on them. Back up metadata and data, test in a sandbox, and follow your change-management process before changing production.
+The audit is designed to be read-only, but you control the AI tool and approve the commands it runs. Any change you make based on a report is your decision and your responsibility. "Deletion candidates" are **not** confirmed as unused: integrations, reports, formulas, dynamic code and external systems may depend on them. Permission sets, permission set groups, queues and public groups may also be used through folder sharing, manual sharing, Omni-Channel routing, territory or portal groups, or tools outside Salesforce that the audit cannot see. Back up metadata and data, test in a sandbox, and follow your change-management process before changing production.
 
 ## 6. Access, data privacy and confidentiality
 - You must be authorised to access the Salesforce org you audit.

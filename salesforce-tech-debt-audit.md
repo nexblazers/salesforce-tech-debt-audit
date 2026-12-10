@@ -588,8 +588,9 @@ DISCLAIMER = [
     ("Your responsibility for changes",
      "The audit is read-only, but any change you make based on this report is your decision and your responsibility. "
      "Items marked as deletion candidates are not confirmed as unused: integrations, reports, formulas, dynamic code and "
-     "external systems may depend on them. Back up metadata and data, test in a sandbox and follow your change-management "
-     "process before changing production."),
+     "external systems may depend on them. Permission sets, permission set groups, queues and public groups may also be "
+     "used through folder sharing, manual sharing, Omni-Channel routing or tools outside Salesforce that the audit cannot "
+     "see. Back up metadata and data, test in a sandbox and follow your change-management process before changing production."),
     ("Data privacy and confidentiality",
      "Running the audit sends org metadata, code and record counts to the AI provider chosen by the person running it. "
      "That person and their organisation are responsible for having authority to access the org and for complying with "
@@ -1099,7 +1100,7 @@ Before a new run, rename the old folder to `debt-audit-YYYY-MM-DD`. The new run 
 
 **No warranty / limitation of liability.** Provided "as is", without warranties of any kind. To the maximum extent permitted by law, NexBlazers, its authors and contributors are not liable for any loss or damage (including data loss, downtime or failed deployments) arising from use of this playbook, its scripts or its reports.
 
-**Your responsibility.** The audit is read-only, but any change you make is your decision. "Deletion candidates" are not confirmed as unused. Back up, test in a sandbox and follow your change process.
+**Your responsibility.** The audit is read-only, but any change you make is your decision. "Deletion candidates" are not confirmed as unused; permission sets, queues and groups may be used in ways the audit cannot see (folder sharing, Omni-Channel routing, external tools). Back up, test in a sandbox and follow your change process.
 
 **Data privacy.** Running the audit sends org metadata, code and record counts to the AI provider you choose. You must have authority to access the org and must comply with your company's policies and applicable data-protection laws (e.g. India's DPDP Act 2023, EU GDPR). NexBlazers does not receive or store any of your data.
 

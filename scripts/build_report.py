@@ -50,8 +50,9 @@ DISCLAIMER = [
     ("Your responsibility for changes",
      "The audit is read-only, but any change you make based on this report is your decision and your responsibility. "
      "Items marked as deletion candidates are not confirmed as unused: integrations, reports, formulas, dynamic code and "
-     "external systems may depend on them. Back up metadata and data, test in a sandbox and follow your change-management "
-     "process before changing production."),
+     "external systems may depend on them. Permission sets, permission set groups, queues and public groups may also be "
+     "used through folder sharing, manual sharing, Omni-Channel routing or tools outside Salesforce that the audit cannot "
+     "see. Back up metadata and data, test in a sandbox and follow your change-management process before changing production."),
     ("Data privacy and confidentiality",
      "Running the audit sends org metadata, code and record counts to the AI provider chosen by the person running it. "
      "That person and their organisation are responsible for having authority to access the org and for complying with "

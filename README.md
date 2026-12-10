@@ -4,8 +4,9 @@
 
 <h1 align="center">Salesforce Tech Debt Audit</h1>
 <p align="center"><b>Provided by <a href="https://nexblazers.com">NexBlazers</a></b> · Learn. Build. Grow.</p>
+<p align="center">Version 2.2 · <a href="CHANGELOG.md">Changelog</a></p>
 
-Find technical debt in any Salesforce org — unused fields, legacy Workflow Rules and Process Builders, old API versions, hardcoded IDs, unused reports, dormant users and more — and get a **detailed PDF report**, using the AI coding assistant you already have.
+Find technical debt in any Salesforce org — unused fields, legacy Workflow Rules and Process Builders, old API versions, hardcoded IDs, unused reports, unused permission sets and permission set groups, queues and public groups with no users, dormant users and more — and get a **detailed PDF report**, using the AI coding assistant you already have.
 
 - **No managed package.** Nothing is installed in your org.
 - **Read-only.** The playbook forbids any command that changes the org.
@@ -13,6 +14,17 @@ Find technical debt in any Salesforce org — unused fields, legacy Workflow Rul
 - **Repeatable.** Fixed queries, fixed rules, fixed scoring → an **Org Debt Index (0–100)** you can track over time.
 
 > ⚠️ **AI-generated results.** Findings must be reviewed by a qualified Salesforce professional before any change. See [DISCLAIMER.md](DISCLAIMER.md). NexBlazers is not affiliated with or endorsed by Salesforce, Inc.
+
+### 🆕 New in 2.2: access clutter
+
+The audit now finds:
+
+- **Unused permission sets.** A permission set only counts as used if an active user has it, either directly or through an assigned permission set group.
+- **Unused permission set groups.** Groups that no active user has, and groups with no permission sets in them.
+- **Queues with no active users.** Members are checked through nested groups and roles too. A queue that still owns records is marked **High**, with the record count.
+- **Public groups with no active users.** A group used in a sharing rule is marked **Medium**, because that rule now shares with nobody.
+
+These appear in section 9 of the PDF. See the [changelog](CHANGELOG.md) for details.
 
 📄 **See a sample report:** [`examples/Sample-Tech-Debt-Report.pdf`](examples/Sample-Tech-Debt-Report.pdf) (made-up data)
 
@@ -26,7 +38,8 @@ Find technical debt in any Salesforce org — unused fields, legacy Workflow Rul
 | **Automation** | Active Workflow Rules and Process Builders (with **Flow Migration Readiness**: Easy / Medium / Hard), stacked automation on one object, multiple triggers per object, old Flow versions, inactive flows and validation rules |
 | **Code** | Old API versions (Apex, LWC, Aura), low test coverage, hardcoded IDs / URLs / emails, SOQL or DML in loops, triggers without handlers, unused Apex classes and components |
 | **Reports & UI** | Reports not run in a year, unused email templates, unused custom labels and static resources, stale dashboards |
-| **Security & access** | Unused permission sets and permission set groups (no active users directly or through a group), queues and public groups with no active users (resolving nested groups and roles, flagging queues that still own records and groups used in sharing rules), empty profiles, dormant users (licence waste), scheduled jobs and dashboards owned by inactive users, records owned by inactive users |
+| **Access clutter** 🆕 | Unused permission sets, unused permission set groups, queues with no active users (and the records they still own), public groups with no active users (and the sharing rules that use them) |
+| **Security & users** | Empty profiles, dormant users (licence waste), scheduled jobs and dashboards owned by inactive users, records owned by inactive users |
 | **Storage** | Data and file storage use, legacy Attachments to move to Files, largest objects |
 
 ## What you get
@@ -158,6 +171,8 @@ salesforce-tech-debt-audit/
 **Does NexBlazers see my data?** No. Everything runs on your computer, between your org and the AI provider you choose.
 
 **Can I delete everything the report flags?** No. Findings are candidates. Check dependencies, integrations and business owners, back up, and test in a sandbox first.
+
+**Why is a queue or public group flagged when people use it?** The audit counts only active users who are members directly, through nested groups or through roles. It can't see territory and portal groups, folder sharing, manual sharing or Omni-Channel skills-based routing, where a queue can be empty on purpose. Treat every flag as something to check, not something to delete.
 
 **Why do two runs give slightly different results?** The AI follows fixed queries and rules, but it may sample or interpret edge cases differently. Score maths and the PDF are produced by a script, so the same input files always give the same report.
 
