@@ -441,7 +441,7 @@ Notes:
 
 ## 6. Build the PDF
 
-1. If you cloned the NexBlazers repo, the script is already at `scripts/build_report.py`. Otherwise save the script below **exactly as written** to `scripts/build_report.py`.
+1. If you cloned the NexBlazers repo, the script is already at `scripts/build_report.py`. Otherwise save the script below **exactly as written** to `scripts/build_report.py`. The NexBlazers logo is read from `assets/nexblazers-logo.png` (included in the repo); if it is missing, the report is still built with text branding only.
 2. Run:
    ```bash
    python3 scripts/build_report.py debt-audit
@@ -479,6 +479,9 @@ SEV_NAME = {"H": "High", "M": "Medium", "L": "Low"}
 SEV_COLOR = {"H": "#C0392B", "M": "#E67E22", "L": "#7F8C8D"}
 CATEGORIES = ["Fields", "Automation", "Code", "Reports & UI", "Security", "Storage"]
 BRAND = "NexBlazers"
+BRAND_URL = "nexblazers.com"
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "nexblazers-logo.png")
+HAS_LOGO = os.path.exists(LOGO)
 NAVY = colors.HexColor("#1B2A41")
 ACCENT = colors.HexColor("#0B6CB5")
 LIGHT = colors.HexColor("#EEF3F8")
@@ -664,15 +667,23 @@ def build(d):
 
     out = os.path.join(d, "Salesforce-Tech-Debt-Report.pdf")
     doc = BaseDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
-                          topMargin=18 * mm, bottomMargin=16 * mm,
+                          topMargin=18 * mm, bottomMargin=19 * mm,
                           title="Salesforce Technical Debt Report", author=f"{BRAND} Salesforce Tech Debt Audit (AI-generated)")
 
     def deco(c, _doc):
         c.saveState()
         c.setFont("Helvetica", 7.5); c.setFillColor(colors.grey)
-        c.drawString(18 * mm, 9 * mm, f"Salesforce Technical Debt Report by {BRAND} - {org.get('name', '')} - {org.get('audit_date', '')}")
-        c.drawCentredString(A4[0] / 2, 5 * mm, "AI-generated report. Verify before acting. See Disclaimer and Legal Notice.")
-        c.drawRightString(A4[0] - 18 * mm, 9 * mm, f"Page {c.getPageNumber()}")
+        x = 18 * mm
+        if HAS_LOGO:
+            c.drawImage(LOGO, x, 6.2 * mm, 6 * mm, 6 * mm, mask="auto"); x += 7.5 * mm
+        c.setFillColor(NAVY); c.setFont("Helvetica-Bold", 7.5)
+        c.drawString(x, 9.8 * mm, f"Provided by {BRAND}")
+        c.setFillColor(colors.grey); c.setFont("Helvetica", 7)
+        c.drawString(x, 6.6 * mm, f"{BRAND_URL}  |  {org.get('name', '')}  |  {org.get('audit_date', '')}")
+        c.setStrokeColor(colors.HexColor("#D5DDE6")); c.setLineWidth(0.4); c.line(18 * mm, 13.5 * mm, A4[0] - 18 * mm, 13.5 * mm)
+        c.setFillColor(NAVY); c.setFont("Helvetica-Bold", 7.5); c.drawRightString(A4[0] - 18 * mm, 9.8 * mm, f"Page {c.getPageNumber()}")
+        c.setFillColor(colors.grey); c.setFont("Helvetica-Oblique", 7)
+        c.drawRightString(A4[0] - 18 * mm, 6.6 * mm, "AI-generated report. Verify before acting.")
         c.restoreState()
 
     def cover(c, _doc):
@@ -680,8 +691,10 @@ def build(d):
         c.setFillColor(NAVY); c.rect(0, A4[1] - 95 * mm, A4[0], 95 * mm, fill=1, stroke=0)
         c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 26)
         c.drawString(20 * mm, A4[1] - 45 * mm, "Salesforce Technical Debt Report")
-        c.setFont("Helvetica-Bold", 13); c.setFillColor(colors.HexColor("#7FC4FF"))
-        c.drawString(20 * mm, A4[1] - 33 * mm, f"by {BRAND}")
+        c.setFillColor(colors.HexColor("#7FC4FF")); c.setFont("Helvetica-Bold", 9)
+        c.drawString(20 * mm, A4[1] - 32 * mm, "SALESFORCE ORG HEALTH ASSESSMENT")
+        if HAS_LOGO:
+            c.drawImage(LOGO, A4[0] - 42 * mm, A4[1] - 30 * mm, 22 * mm, 22 * mm, mask="auto")
         c.setFillColor(colors.white); c.setFont("Helvetica", 12)
         c.drawString(20 * mm, A4[1] - 57 * mm, f"{org.get('name', '')}  ({org.get('id', '')})")
         c.drawString(20 * mm, A4[1] - 65 * mm, f"Audit date: {org.get('audit_date', '')}   |   API v{org.get('api_version', '')}   |   {org.get('edition', '')}")
@@ -695,10 +708,23 @@ def build(d):
         c.drawCentredString(cx, cy - 42 * mm, f"Rating: {rate}")
         c.setFillColor(NAVY); c.setFont("Helvetica", 11)
         c.drawCentredString(cx, cy - 52 * mm, f"{len(findings)} findings  -  {m['by_sev'].get('H', 0)} High  -  {m['by_sev'].get('M', 0)} Medium  -  {m['by_sev'].get('L', 0)} Low")
-        c.setFont("Helvetica-Oblique", 8); c.setFillColor(colors.grey)
-        c.drawCentredString(cx, 26 * mm, "This report was generated with the help of AI and may contain errors or omissions.")
-        c.drawCentredString(cx, 21 * mm, "Read-only audit. Items marked for removal are candidates and must be reviewed before any change.")
-        c.drawCentredString(cx, 16 * mm, f"Prepared with the {BRAND} Salesforce Tech Debt Audit playbook. Not affiliated with or endorsed by Salesforce, Inc.")
+        # provided-by card
+        bx, by, bw, bh = 20 * mm, 30 * mm, A4[0] - 40 * mm, 30 * mm
+        c.setFillColor(LIGHT); c.roundRect(bx, by, bw, bh, 3 * mm, fill=1, stroke=0)
+        tx = bx + 6 * mm
+        if HAS_LOGO:
+            c.drawImage(LOGO, bx + 5 * mm, by + 4 * mm, 22 * mm, 22 * mm, mask="auto"); tx = bx + 32 * mm
+        c.setFillColor(colors.grey); c.setFont("Helvetica", 8)
+        c.drawString(tx, by + 21 * mm, "THIS REPORT IS PROVIDED BY")
+        c.setFillColor(NAVY); c.setFont("Helvetica-Bold", 15)
+        c.drawString(tx, by + 14 * mm, BRAND)
+        c.setFont("Helvetica", 8.5); c.setFillColor(colors.HexColor("#3A4A5E"))
+        c.drawString(tx, by + 8.5 * mm, "Salesforce and Agentforce training, mentorship and free tools for the community.")
+        c.setFillColor(ACCENT); c.setFont("Helvetica-Bold", 8.5)
+        c.drawString(tx, by + 3.8 * mm, BRAND_URL)
+        c.setFont("Helvetica-Oblique", 7.3); c.setFillColor(colors.grey)
+        c.drawCentredString(cx, 21 * mm, "Generated with the help of AI and may contain errors or omissions. Read-only audit: items marked for removal are candidates to review.")
+        c.drawCentredString(cx, 16.5 * mm, "Not affiliated with or endorsed by Salesforce, Inc. See the Disclaimer and Legal Notice at the end of this report.")
         c.restoreState()
 
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
@@ -899,6 +925,16 @@ def build(d):
     for title, text in DISCLAIMER:
         S.append(Paragraph(f"<b>{esc(title)}</b>", BODY))
         S.append(Paragraph(esc(text), BODY)); S.append(Spacer(1, 5))
+    S.append(Spacer(1, 8))
+    about = Paragraph(f"<b>About {BRAND}</b><br/>{BRAND} helps Salesforce professionals and teams learn, build and grow "
+                      f"through hands-on Salesforce and Agentforce training, mentorship and free community tools like this audit. "
+                      f"Visit <b>{BRAND_URL}</b>.", BODY)
+    if HAS_LOGO:
+        S.append(Table([[Image(LOGO, 20 * mm, 20 * mm), about]], colWidths=[26 * mm, W - 26 * mm],
+                       style=TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("BACKGROUND", (0, 0), (-1, -1), LIGHT),
+                                         ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)])))
+    else:
+        S.append(about)
     S.append(Spacer(1, 6))
     S.append(Paragraph(f"Report generated {datetime.date.today().isoformat()} by the {BRAND} Salesforce Tech Debt Audit "
                        f"playbook, run by the user's own AI tool against the user's own Salesforce org.", SMALL))
@@ -971,4 +1007,4 @@ Before a new run, rename the old folder to `debt-audit-YYYY-MM-DD`. The new run 
 
 **Trademarks.** Salesforce, Apex, Flow, Lightning and AppExchange are trademarks of Salesforce, Inc. NexBlazers is independent and not affiliated with, sponsored by or endorsed by Salesforce, Inc.
 
-The PDF report includes this notice in full on its last page. The PDF footer reads "by NexBlazers" and marks every page as AI-generated — do not remove these when sharing the report.
+The PDF report includes this notice in full on its last page. The PDF cover and footer carry the "Provided by NexBlazers" credit and logo and mark every page as AI-generated — do not remove these when sharing the report.

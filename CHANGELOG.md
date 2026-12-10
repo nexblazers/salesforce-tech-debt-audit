@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2.1.0 - 2026-12-10
+- NexBlazers logo on the cover ("This report is provided by" card), every page footer and an About section.
 - First public release by NexBlazers.
 - Detailed PDF report with "by NexBlazers" branding, AI-generated notice and full disclaimer page.
 - Checks for fields, automation (with Flow Migration Readiness), code, reports & UI, security, storage.

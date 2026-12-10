@@ -1,4 +1,9 @@
-# Salesforce Tech Debt Audit — by NexBlazers
+<p align="center">
+  <a href="https://nexblazers.com"><img src="assets/nexblazers-logo.png" alt="NexBlazers" width="120"></a>
+</p>
+
+<h1 align="center">Salesforce Tech Debt Audit</h1>
+<p align="center"><b>Provided by <a href="https://nexblazers.com">NexBlazers</a></b> · Learn. Build. Grow.</p>
 
 Find technical debt in any Salesforce org — unused fields, legacy Workflow Rules and Process Builders, old API versions, hardcoded IDs, unused reports, dormant users and more — and get a **detailed PDF report**, using the AI coding assistant you already have.
 
@@ -125,7 +130,7 @@ Before each new audit, rename the previous folder to `debt-audit-YYYY-MM-DD`. Th
 
 - **Thresholds and rules:** edit section 3 of `salesforce-tech-debt-audit.md` (e.g. change "under 1% filled" to "under 2%"). Keep them the same between runs so trends are comparable.
 - **Scoring:** section 4 of the playbook and `POINTS` in `scripts/build_report.py`.
-- **Report look:** colours and text in `scripts/build_report.py`. Please keep the "by NexBlazers" credit and the disclaimer page.
+- **Report look:** colours and text in `scripts/build_report.py`. Please keep the "Provided by NexBlazers" credit, logo and the disclaimer page.
 
 ## Repository layout
 
@@ -137,6 +142,7 @@ salesforce-tech-debt-audit/
 ├── CLAUDE.md / AGENTS.md           # point AI agents to the playbook
 ├── .cursor/rules/tech-debt-audit.mdc
 ├── .mcp.json.example               # Salesforce DX MCP server config
+├── assets/nexblazers-logo.png      # logo used in the PDF report
 ├── examples/                       # sample PDF and sample input files
 ├── DISCLAIMER.md
 ├── LICENSE
@@ -167,4 +173,4 @@ Salesforce, Apex, Flow, Lightning and AppExchange are trademarks of Salesforce, 
 
 ---
 
-Made with ❤️ by **NexBlazers**
+Made with ❤️ by **[NexBlazers](https://nexblazers.com)** — Salesforce and Agentforce training, mentorship and free community tools.

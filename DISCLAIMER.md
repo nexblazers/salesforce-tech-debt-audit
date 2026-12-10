@@ -27,7 +27,7 @@ The audit is designed to be read-only, but you control the AI tool and approve t
 Salesforce, Apex, Flow, Lightning, AppExchange, Agentforce and related marks are trademarks of Salesforce, Inc. NexBlazers is independent and is **not affiliated with, sponsored by, or endorsed by Salesforce, Inc.** Other product names may be trademarks of their respective owners.
 
 ## 8. Attribution
-Reports carry the credit "by NexBlazers" and an AI-generated notice. Please keep both when sharing reports produced with this project.
+Reports carry the "Provided by NexBlazers" credit and logo and an AI-generated notice. Please keep them when sharing reports produced with this project.
 
 ## 9. Licence
 The code and playbook are licensed under the MIT License (see `LICENSE`). If anything in this notice conflicts with the MIT License, the MIT License governs your rights to the code, and this notice governs use of the reports.
