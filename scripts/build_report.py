@@ -409,13 +409,27 @@ def build(d):
     else:
         S.append(none_para())
 
-    # 9 Security & licences
-    S.append(Paragraph("9. Security and licence clutter", H1))
+    # 9 Security, access & licences
+    S.append(Paragraph("9. Security, access and licence clutter", H1))
     sr = [r for r in findings if r["category"] == "Security"]
     if sr:
-        rows = [["Rule", "Sev", "Component", "Detail"]] + [
-            [r["rule_id"], SEV_NAME.get(r["severity"]), r["component_name"], r["detail"]] for r in sr]
-        S.append(table(rows, [W * .08, W * .1, W * .35, W * .47], sev_col=1))
+        S.append(Paragraph("<b>Deletion candidates - review required.</b> Folder sharing, manual sharing, Omni-Channel "
+                           "skills-based routing and external tools may use a permission set, queue or group without "
+                           "showing in this audit.", BODY))
+        parts = [("Unused permission sets and permission set groups", ("S1", "S6")),
+                 ("Queues and public groups with no active users", ("S7", "S8")),
+                 ("Profiles, users and ownership", None)]
+        grouped = {"S1", "S6", "S7", "S8"}
+        for title, rules in parts:
+            part = [r for r in sr if (r["rule_id"] in rules if rules else r["rule_id"] not in grouped)]
+            S.append(Paragraph(title, H2))
+            if part:
+                rows = [["Rule", "Sev", "Type", "Component", "Detail"]] + [
+                    [r["rule_id"], SEV_NAME.get(r["severity"]), r.get("component_type", ""), r["component_name"],
+                     r["detail"]] for r in part]
+                S.append(table(rows, [W * .06, W * .10, W * .18, W * .25, W * .41], sev_col=1))
+            else:
+                S.append(none_para())
     else:
         S.append(none_para())
 

@@ -110,11 +110,15 @@ FD-0108,R3,L,Reports & UI,,CustomLabel,Label_8,Not referenced in source,raw/x.cs
 FD-0109,R3,L,Reports & UI,,CustomLabel,Label_9,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
 FD-0110,R3,L,Reports & UI,,CustomLabel,Label_10,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
 FD-0111,R3,L,Reports & UI,,CustomLabel,Label_11,Not referenced in source,raw/x.csv,Review for removal,S,Admin User
-FD-0112,S1,M,Security,,PermissionSet,PS_Temp_0,0 active assignments,raw/x.csv,Remove,S,Admin User
-FD-0113,S1,M,Security,,PermissionSet,PS_Temp_1,0 active assignments,raw/x.csv,Remove,S,Admin User
-FD-0114,S1,M,Security,,PermissionSet,PS_Temp_2,0 active assignments,raw/x.csv,Remove,S,Admin User
-FD-0115,S1,M,Security,,PermissionSet,PS_Temp_3,0 active assignments,raw/x.csv,Remove,S,Admin User
-FD-0116,S1,M,Security,,PermissionSet,PS_Temp_4,0 active assignments,raw/x.csv,Remove,S,Admin User
-FD-0117,S3,M,Security,,User,34 users,No login in 90+ days,raw/x.csv,Freeze or reassign licences,S,Admin User
-FD-0118,S4,H,Security,,CronTrigger,Nightly_Sync_Job,Scheduled job owned by inactive user,raw/x.csv,Reassign to integration user,S,Admin User
-FD-0119,ST1,M,Storage,,Attachment,Attachments,"12,450 legacy Attachments (3.1 GB)",raw/x.csv,Migrate to Files,S,Admin User
+FD-0112,S3,M,Security,,User,34 users,No login in 90+ days,raw/x.csv,Freeze or reassign licences,S,Admin User
+FD-0113,S4,H,Security,,CronTrigger,Nightly_Sync_Job,Scheduled job owned by inactive user,raw/x.csv,Reassign to integration user,S,Admin User
+FD-0114,ST1,M,Storage,,Attachment,Attachments,"12,450 legacy Attachments (3.1 GB)",raw/x.csv,Migrate to Files,S,Admin User
+FD-0115,S1,M,Security,,PermissionSet,Legacy_Quote_Approvers,0 active assignments; 3 assignments to inactive users; in 0 groups; 0 source hits,raw/ps_usage.csv,Deletion candidate — review required. Check external tools that assign permission sets.,S,Admin User
+FD-0116,S1,M,Security,,PermissionSet,Temp_Data_Load_Access,0 active assignments; in 1 group (unassigned); 0 source hits,raw/ps_usage.csv,Deletion candidate — review required. Remove from the group first.,S,Admin User
+FD-0117,S1,M,Security,,PermissionSet,Elevated_Support_Session,Session-based; 0 active assignments; in 0 groups; 2 source hits,raw/ps_usage.csv,Deletion candidate — review required. Referenced in a flow; check before removing.,S,Admin User
+FD-0118,S6,M,Security,,PermissionSetGroup,Sales_Ops_Bundle_2022,0 active assignments; 4 permission sets; status Updated,raw/psg_usage.csv,Deletion candidate — review required. Check whether a newer group replaced it.,S,Admin User
+FD-0119,S6,M,Security,,PermissionSetGroup,Partner_Pilot,0 active assignments; empty group,raw/psg_usage.csv,Deletion candidate — review required.,S,Admin User
+FD-0120,S7,H,Security,Case,Queue,Tier3_EMEA_Escalations,"0 active users (2 members, both inactive); owns 1,240 Case records",raw/group_membership.csv,"Deletion candidate — review required. Reassign the 1,240 Cases first, then check assignment and escalation rules.",M,Admin User
+FD-0121,S7,M,Security,,Queue,Web_Leads_APAC,0 active users (0 members); Omni-Channel routing set,raw/group_membership.csv,"Deletion candidate — review required. May use skills-based routing, where queues can be empty; confirm with the service team.",S,Admin User
+FD-0122,S8,M,Security,,PublicGroup,Finance_Reviewers,"0 active users (1 member, inactive); referenced in 2 sharing rules",raw/group_membership.csv,"Deletion candidate — review required. Remove or retarget the 2 sharing rules first, then check folder sharing.",S,Admin User
+FD-0123,S8,L,Security,,PublicGroup,Project_Phoenix_Team,0 active users (0 members); 0 source hits,raw/group_membership.csv,Deletion candidate — review required. Check report and dashboard folder sharing.,S,Admin User

@@ -1,128 +1,134 @@
 {
- "org": {
-  "name": "Acme Corp (SAMPLE DATA)",
-  "id": "00D5g000000SAMPLE",
-  "alias": "acme",
-  "edition": "Enterprise",
-  "api_version": "66.0",
-  "audit_date": "2026-12-10"
- },
- "totals": {
-  "custom_objects": 38,
-  "custom_fields": 612,
-  "apex_classes": 184,
-  "apex_triggers": 21,
-  "flows": 96,
-  "workflow_rules": 31,
-  "process_builders": 12,
-  "reports": 1450,
-  "active_users": 310
- },
- "coverage": {
-  "org_pct": 71
- },
- "api_versions": {
-  "28.0": 3,
-  "31.0": 4,
-  "36.0": 9,
-  "45.0": 22,
-  "52.0": 40,
-  "58.0": 51,
-  "62.0": 38,
-  "65.0": 17
- },
- "storage": {
-  "data_used_mb": 8120,
-  "data_max_mb": 10240,
-  "file_used_mb": 6900,
-  "file_max_mb": 9000,
-  "attachments_count": 12450,
-  "attachments_mb": 3100,
-  "top_objects": [
-   {
-    "object": "Task",
-    "records": 2400000
-   },
-   {
-    "object": "EmailMessage",
-    "records": 1100000
-   }
-  ]
- },
- "migration": [
-  {
-   "type": "Workflow Rule",
-   "name": "Opportunity_Update_Status_WF",
-   "object": "Opportunity",
-   "actions": "2 field updates",
-   "readiness": "Easy",
-   "notes": "Before-save flow"
+  "org": {
+    "name": "Acme Corp (SAMPLE DATA)",
+    "id": "00D5g000000SAMPLE",
+    "alias": "acme",
+    "edition": "Enterprise",
+    "api_version": "66.0",
+    "audit_date": "2026-12-10"
   },
-  {
-   "type": "Process Builder",
-   "name": "Case_Process",
-   "object": "Case",
-   "actions": "3 updates, 1 Apex, 1 scheduled",
-   "readiness": "Hard",
-   "notes": "Calls invocable Apex; scheduled path"
+  "totals": {
+    "custom_objects": 38,
+    "custom_fields": 612,
+    "apex_classes": 184,
+    "apex_triggers": 21,
+    "flows": 96,
+    "workflow_rules": 31,
+    "process_builders": 12,
+    "reports": 1450,
+    "active_users": 310,
+    "permission_sets": 142,
+    "permission_set_groups": 18,
+    "queues": 27,
+    "public_groups": 64
   },
-  {
-   "type": "Workflow Rule",
-   "name": "Lead_Update_Status_WF",
-   "object": "Lead",
-   "actions": "1 email alert, 1 task",
-   "readiness": "Medium",
-   "notes": "After-save flow"
-  }
- ],
- "field_impact": [
-  {
-   "object": "Account",
-   "field": "Legacy_Field_1__c",
-   "fill_pct": 0.1,
-   "dependencies": [],
-   "source_hits": 0,
-   "verdict": "Strong candidate"
+  "coverage": {
+    "org_pct": 71
   },
-  {
-   "object": "Opportunity",
-   "field": "Old_Info_3__c",
-   "fill_pct": 2,
-   "dependencies": [
-    "Layout: Opportunity Layout",
-    "Report: Pipeline 2021"
-   ],
-   "source_hits": 1,
-   "verdict": "Check report owner"
+  "api_versions": {
+    "28.0": 3,
+    "31.0": 4,
+    "36.0": 9,
+    "45.0": 22,
+    "52.0": 40,
+    "58.0": 51,
+    "62.0": 38,
+    "65.0": 17
+  },
+  "storage": {
+    "data_used_mb": 8120,
+    "data_max_mb": 10240,
+    "file_used_mb": 6900,
+    "file_max_mb": 9000,
+    "attachments_count": 12450,
+    "attachments_mb": 3100,
+    "top_objects": [
+      {
+        "object": "Task",
+        "records": 2400000
+      },
+      {
+        "object": "EmailMessage",
+        "records": 1100000
+      }
+    ]
+  },
+  "migration": [
+    {
+      "type": "Workflow Rule",
+      "name": "Opportunity_Update_Status_WF",
+      "object": "Opportunity",
+      "actions": "2 field updates",
+      "readiness": "Easy",
+      "notes": "Before-save flow"
+    },
+    {
+      "type": "Process Builder",
+      "name": "Case_Process",
+      "object": "Case",
+      "actions": "3 updates, 1 Apex, 1 scheduled",
+      "readiness": "Hard",
+      "notes": "Calls invocable Apex; scheduled path"
+    },
+    {
+      "type": "Workflow Rule",
+      "name": "Lead_Update_Status_WF",
+      "object": "Lead",
+      "actions": "1 email alert, 1 task",
+      "readiness": "Medium",
+      "notes": "After-save flow"
+    }
+  ],
+  "field_impact": [
+    {
+      "object": "Account",
+      "field": "Legacy_Field_1__c",
+      "fill_pct": 0.1,
+      "dependencies": [],
+      "source_hits": 0,
+      "verdict": "Strong candidate"
+    },
+    {
+      "object": "Opportunity",
+      "field": "Old_Info_3__c",
+      "fill_pct": 2,
+      "dependencies": [
+        "Layout: Opportunity Layout",
+        "Report: Pipeline 2021"
+      ],
+      "source_hits": 1,
+      "verdict": "Check report owner"
+    }
+  ],
+  "gaps": [
+    "Field fill rate on Task sampled to last 2 years (2.4M rows)",
+    "Report column usage not scanned (1,450 reports)"
+  ],
+  "history": [
+    {
+      "date": "2026-06-10",
+      "index": 41
+    }
+  ],
+  "narrative": {
+    "executive_summary": "SAMPLE. The org carries moderate technical debt concentrated on Opportunity and legacy automation.\n\nThe biggest risk is stacked automation on Opportunity.",
+    "key_risks": [
+      "Stacked automation on Opportunity",
+      "Legacy Workflow Rules and Process Builders no longer supported",
+      "71% coverage blocks deployments"
+    ],
+    "plan_30": [
+      "Freeze 34 dormant users",
+      "Migrate 'Easy' workflow rules",
+      "Reassign the 1,240 Cases in the empty Tier3_EMEA_Escalations queue",
+      "Review 3 unused permission sets, 2 unassigned permission set groups and 2 empty public groups"
+    ],
+    "plan_60": [
+      "Consolidate Opportunity triggers"
+    ],
+    "plan_90": [
+      "Delete reviewed field candidates",
+      "Re-run audit"
+    ]
   }
- ],
- "gaps": [
-  "Field fill rate on Task sampled to last 2 years (2.4M rows)",
-  "Report column usage not scanned (1,450 reports)"
- ],
- "history": [
-  {
-   "date": "2026-06-10",
-   "index": 41
-  }
- ],
- "narrative": {
-  "executive_summary": "SAMPLE. The org carries moderate technical debt concentrated on Opportunity and legacy automation.\n\nThe biggest risk is stacked automation on Opportunity.",
-  "key_risks": [
-   "Stacked automation on Opportunity",
-   "Legacy Workflow Rules and Process Builders no longer supported",
-   "71% coverage blocks deployments"
-  ],
-  "plan_30": [
-   "Freeze 34 dormant users",
-   "Migrate 'Easy' workflow rules"
-  ],
-  "plan_60": [
-   "Consolidate Opportunity triggers"
-  ],
-  "plan_90": [
-   "Delete reviewed field candidates",
-   "Re-run audit"
-  ]
- }
 }

@@ -1,6 +1,6 @@
 # Salesforce Technical Debt Audit — AI Playbook
 
-**by NexBlazers** · Version 2.1 · Read-only · No package install · Output: detailed PDF report
+**by NexBlazers** · Version 2.2 · Read-only · No package install · Output: detailed PDF report
 
 > ⚠️ AI-generated results. Read the [Disclaimer](#disclaimer) before use. Not affiliated with or endorsed by Salesforce, Inc.
 
@@ -14,7 +14,7 @@ This file tells an AI coding assistant (Claude Code, Cursor, Codex, Agentforce V
 
 | File | What it is |
 |---|---|
-| `Salesforce-Tech-Debt-Report.pdf` | The detailed report (cover with Org Debt Index, executive summary, charts, fix-first list, Flow migration readiness, field cleanup + before-you-delete impact sheet, code health, reports/UI clutter, security & licences, storage, 30/60/90 plan, method, full appendix) |
+| `Salesforce-Tech-Debt-Report.pdf` | The detailed report (cover with Org Debt Index, executive summary, charts, fix-first list, Flow migration readiness, field cleanup + before-you-delete impact sheet, code health, reports/UI clutter, security & access clutter (unused permission sets and permission set groups, queues and public groups with no users), storage, 30/60/90 plan, method, full appendix) |
 | `findings.csv` | Every finding, one row each — filter in Excel/Sheets |
 | `summary.json` | Totals, metrics and narrative used to build the PDF |
 | `errors.md` | Anything that failed or was only partly scanned |
@@ -105,7 +105,8 @@ sf project generate --name audit-src --output-dir debt-audit/metadata
 cd debt-audit/metadata/audit-src
 sf project retrieve start --target-org <alias> --metadata \
   ApexClass ApexTrigger LightningComponentBundle AuraDefinitionBundle Flow Workflow \
-  Layout FlexiPage CustomApplication ApexPage ApexComponent StaticResource CustomLabels
+  Layout FlexiPage CustomApplication ApexPage ApexComponent StaticResource CustomLabels \
+  SharingRules AssignmentRules EscalationRules
 cd -
 ```
 
@@ -262,10 +263,6 @@ Usage of labels and static resources — search SRC for:
 ### 2.5 Security, users and ownership
 
 ```sql
--- permission_sets.csv
-SELECT Id, Name, Label, IsOwnedByProfile, NamespacePrefix, LastModifiedDate FROM PermissionSet WHERE IsOwnedByProfile = false
--- ps_assignments.csv
-SELECT PermissionSetId, COUNT(Id) cnt FROM PermissionSetAssignment WHERE Assignee.IsActive = true GROUP BY PermissionSetId
 -- profiles.csv
 SELECT Id, Name, UserLicense.Name FROM Profile
 -- profile_users.csv
@@ -278,6 +275,80 @@ SELECT Id, Username, Name FROM User WHERE IsActive = false
 -- scheduled_jobs.csv
 SELECT Id, CronJobDetail.Name, CronJobDetail.JobType, State, NextFireTime, OwnerId FROM CronTrigger
 ```
+
+#### 2.5.1 Permission sets and permission set groups
+
+```sql
+-- permission_sets.csv  (custom sets only; Type 'Group' rows are the hidden sets behind permission set groups)
+SELECT Id, Name, Label, Type, HasActivationRequired, NamespacePrefix, CreatedDate, LastModifiedDate, LastModifiedById
+FROM PermissionSet WHERE IsOwnedByProfile = false AND IsCustom = true AND Type IN ('Regular', 'Session')
+-- ps_assignments.csv  (direct assignments to active users)
+SELECT PermissionSetId, COUNT(Id) cnt FROM PermissionSetAssignment
+WHERE Assignee.IsActive = true AND PermissionSetGroupId = null GROUP BY PermissionSetId
+-- ps_assignments_all.csv  (direct assignments to any user, to spot sets held only by inactive users)
+SELECT PermissionSetId, COUNT(Id) cnt FROM PermissionSetAssignment
+WHERE PermissionSetGroupId = null GROUP BY PermissionSetId
+-- permission_set_groups.csv
+SELECT Id, DeveloperName, MasterLabel, Status, NamespacePrefix, CreatedDate, LastModifiedDate, LastModifiedById
+FROM PermissionSetGroup
+-- psg_assignments.csv  (assignments of the group to active users)
+SELECT PermissionSetGroupId, COUNT(Id) cnt FROM PermissionSetAssignment
+WHERE Assignee.IsActive = true AND PermissionSetGroupId != null GROUP BY PermissionSetGroupId
+-- psg_components.csv  (which permission sets, including muting sets, are in each group)
+SELECT PermissionSetGroupId, PermissionSetId FROM PermissionSetGroupComponent
+```
+If `Type` or `IsCustom` is rejected (older API), drop both and use `WHERE IsOwnedByProfile = false AND PermissionSetGroupId = null AND NamespacePrefix = null` instead; log it in `errors.md`.
+
+Build **ps_usage.csv** with a script, one row per custom permission set: `id,name,type,created,direct_active,direct_all,groups_total,groups_with_active_assignments,source_hits`.
+- `groups_with_active_assignments` = groups in psg_components that contain this set and have `cnt > 0` in psg_assignments.
+- A set counts as **used** if `direct_active > 0` OR `groups_with_active_assignments > 0`.
+
+Build **psg_usage.csv**, one row per group: `id,developer_name,status,created,active_assignments,component_count,source_hits`.
+
+#### 2.5.2 Queues and public groups
+
+```sql
+-- groups.csv  (Type 'Queue' = queue, Type 'Regular' = public group)
+SELECT Id, Name, DeveloperName, Type, QueueRoutingConfigId, CreatedDate, LastModifiedDate, LastModifiedById
+FROM Group WHERE Type IN ('Queue', 'Regular')
+-- all_groups.csv  (every group, needed to resolve nested members such as roles)
+SELECT Id, DeveloperName, Type, RelatedId FROM Group
+-- group_members.csv
+SELECT GroupId, UserOrGroupId FROM GroupMember
+-- active_users.csv
+SELECT Id, UserRoleId, UserType FROM User WHERE IsActive = true
+-- roles.csv
+SELECT Id, Name, ParentRoleId FROM UserRole
+-- queue_objects.csv
+SELECT QueueId, SobjectType FROM QueueSobject
+```
+If `QueueRoutingConfigId` is rejected, drop it. For more than 50,000 `GroupMember` rows use `sf data export bulk`.
+
+Build **group_membership.csv** with a script, one row per queue and public group: `id,developer_name,type,created,direct_members,direct_active_users,effective_active_users,unresolved,routing_config,source_hits`.
+
+**Effective active users** of a group = the union of:
+- Members whose Id starts with `005` and who are in active_users.
+- Members whose Id starts with `00G` (another group), resolved recursively by that group's `Type` in all_groups (keep a visited set to stop loops):
+  - `Regular` or `Queue` → that group's own members, resolved the same way.
+  - `Role` → active users whose `UserRoleId` = the group's `RelatedId`.
+  - `RoleAndSubordinates` → active users in that role or any role below it (walk `ParentRoleId` in roles.csv).
+  - `RoleAndSubordinatesInternal` → as above, only `UserType = 'Standard'`.
+  - `Organization` (All Internal Users) → all active users with `UserType = 'Standard'`.
+  - `Manager`, `ManagerAndSubordinatesInternal` → the `RelatedId` user if active.
+  - Any other type (territories, portal and partner groups) → set `unresolved = true`. Do **not** flag an unresolved group; list it in `summary.json → gaps`.
+
+**queue_owned_records.csv** — for every queue with `effective_active_users = 0`, and every `SobjectType` it supports in queue_objects:
+```sql
+SELECT OwnerId, COUNT(Id) cnt FROM <SobjectType> WHERE OwnerId IN ('<queueId>', ...) GROUP BY OwnerId
+```
+
+#### 2.5.3 References in metadata
+
+**access_source_hits.csv** — for every unused permission set, permission set group, queue and public group found above, count case-insensitive matches of its API name (`Name` / `DeveloperName`) across SRC (Apex, flows, sharing rules, assignment and escalation rules, workflows, LWC, Aura). Columns: `component_type,name,hits,files`. Fill `source_hits` in the three usage files from it.
+
+Not visible to this audit: report/dashboard/list-view folder sharing, manual record sharing, Omni-Channel skills-based routing, external tools that assign permission sets, and Experience Cloud settings. Say so in the finding's suggested action.
+
+#### 2.5.4 Ownership by inactive users
 
 **inactive_owned_records.csv** — for each of Account, Contact, Opportunity, Lead, Case (and any custom object with > 10,000 records):
 ```sql
@@ -357,11 +428,22 @@ Add a one-line note on what it does and the suggested target (before-save flow, 
 ### Security — Category `Security`
 | Rule | Condition | Sev |
 |---|---|---|
-| S1 | Custom permission set with 0 active assignments | M |
+| S1 | Custom permission set (Regular or Session) not used — 0 active direct assignments AND not in any permission set group with active assignments — created > 90 days ago | M |
 | S2 | Custom profile with 0 active users | M |
 | S3 | Active standard users not logged in for 90+ days — one finding with the count, list users in detail | M |
 | S4 | Scheduled job owned by, or dashboard running as, an inactive user | H |
 | S5 | Records owned by inactive users — one finding per object with the count | M |
+| S6 | Permission set group with 0 active assignments, created > 90 days ago | M |
+| S7 | Queue with 0 effective active users (directly, via nested groups or roles), membership fully resolved, created > 90 days ago. **H** if the queue still owns records | M / H |
+| S8 | Public group with 0 effective active users, membership fully resolved, created > 90 days ago. **M** if it is referenced in sharing rules (the rule then shares with nobody) | L / M |
+
+Access findings — what goes in `detail` and `suggested_action`:
+- `component_type`: `PermissionSet`, `PermissionSetGroup`, `Queue` or `PublicGroup`. `object` is blank, except for S7 when the queue owns records of one object.
+- **S1** detail, e.g. `0 active assignments; 3 assignments to inactive users; in 1 group (unassigned); 0 source hits`. Session-based sets (`HasActivationRequired = true`) say so.
+- **S6** detail, e.g. `0 active assignments; 4 permission sets; status Updated`. Say `empty group` if it has no components.
+- **S7** detail, e.g. `0 active users (2 members, both inactive); owns 1,240 Case records; Omni-Channel routing set`. If `routing_config` is set, add to the action: "may use skills-based routing, where queues can be empty — confirm with the service team".
+- **S8** detail, e.g. `0 active users (0 members); referenced in 2 sharing rules`.
+- Suggested action always starts with "Deletion candidate — review required", then the next step: reassign the queue's records first (S7), remove or retarget the sharing rule first (S8), check folder sharing and external tools (all four).
 
 ### Storage — Category `Storage`
 | Rule | Condition | Sev |
@@ -408,7 +490,8 @@ Generate this file with a script from the raw files, not by hand.
 {
   "org": {"name": "", "id": "", "alias": "", "edition": "", "api_version": "66.0", "audit_date": "YYYY-MM-DD"},
   "totals": {"custom_objects": 0, "custom_fields": 0, "apex_classes": 0, "apex_triggers": 0,
-             "flows": 0, "workflow_rules": 0, "process_builders": 0, "reports": 0, "active_users": 0},
+             "flows": 0, "workflow_rules": 0, "process_builders": 0, "reports": 0, "active_users": 0,
+             "permission_sets": 0, "permission_set_groups": 0, "queues": 0, "public_groups": 0},
   "coverage": {"org_pct": 0},
   "api_versions": {"45.0": 12, "62.0": 40},
   "storage": {"data_used_mb": 0, "data_max_mb": 0, "file_used_mb": 0, "file_max_mb": 0,
@@ -431,11 +514,12 @@ Generate this file with a script from the raw files, not by hand.
 Notes:
 - `api_versions` = count of Apex classes + triggers + LWC + Aura per API version.
 - `field_impact` = every F1 finding plus the 30 F2 fields with the lowest fill rate. `dependencies` lists `Type: Name` from field_dependencies and layouts; `source_hits` from field_source_hits.csv. Verdict: `Strong candidate` if 0 dependencies and 0 hits, otherwise `Review: <reason>`.
+- `permission_sets` counts custom Regular and Session sets only; `public_groups` counts `Type = 'Regular'` groups.
 - `history` only if earlier audits exist.
 - **Narrative** — write it last, from the data only:
   - *Executive summary*: index and rating, where the debt sits (top categories and objects), the most important risks, what fixing the top items will achieve. Plain English for a manager. No numbers that aren't in findings.csv or summary.json.
   - *Key risks*: 3–6 bullets.
-  - *Plan*: 30 days = quick wins (Easy migrations, dormant users, unassigned permission sets, inactive-owner jobs); 60 days = Medium migrations, trigger consolidation, coverage; 90 days = Hard migrations, field deletions after review, re-audit.
+  - *Plan*: 30 days = quick wins (Easy migrations, dormant users, unused permission sets and permission set groups, empty queues and public groups after review, inactive-owner jobs); 60 days = Medium migrations, trigger consolidation, coverage; 90 days = Hard migrations, field deletions after review, re-audit.
 
 ---
 
@@ -863,13 +947,27 @@ def build(d):
     else:
         S.append(none_para())
 
-    # 9 Security & licences
-    S.append(Paragraph("9. Security and licence clutter", H1))
+    # 9 Security, access & licences
+    S.append(Paragraph("9. Security, access and licence clutter", H1))
     sr = [r for r in findings if r["category"] == "Security"]
     if sr:
-        rows = [["Rule", "Sev", "Component", "Detail"]] + [
-            [r["rule_id"], SEV_NAME.get(r["severity"]), r["component_name"], r["detail"]] for r in sr]
-        S.append(table(rows, [W * .08, W * .1, W * .35, W * .47], sev_col=1))
+        S.append(Paragraph("<b>Deletion candidates - review required.</b> Folder sharing, manual sharing, Omni-Channel "
+                           "skills-based routing and external tools may use a permission set, queue or group without "
+                           "showing in this audit.", BODY))
+        parts = [("Unused permission sets and permission set groups", ("S1", "S6")),
+                 ("Queues and public groups with no active users", ("S7", "S8")),
+                 ("Profiles, users and ownership", None)]
+        grouped = {"S1", "S6", "S7", "S8"}
+        for title, rules in parts:
+            part = [r for r in sr if (r["rule_id"] in rules if rules else r["rule_id"] not in grouped)]
+            S.append(Paragraph(title, H2))
+            if part:
+                rows = [["Rule", "Sev", "Type", "Component", "Detail"]] + [
+                    [r["rule_id"], SEV_NAME.get(r["severity"]), r.get("component_type", ""), r["component_name"],
+                     r["detail"]] for r in part]
+                S.append(table(rows, [W * .06, W * .10, W * .18, W * .25, W * .41], sev_col=1))
+            else:
+                S.append(none_para())
     else:
         S.append(none_para())
 
@@ -960,7 +1058,7 @@ if __name__ == "__main__":
 7. Field cleanup candidates — F1/F2/F3 list and the before-you-delete impact sheet
 8. Code health — coverage, API-version chart, code findings with evidence
 9. Reports, templates, labels, static resources, dashboards
-10. Security and licence clutter
+10. Security, access and licence clutter — unused permission sets and permission set groups, queues and public groups with no active users, empty profiles, dormant users, inactive owners
 11. Storage
 12. 30/60/90-day cleanup plan and safe removal steps
 13. Coverage gaps and method (rules applied, counts)

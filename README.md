@@ -26,7 +26,7 @@ Find technical debt in any Salesforce org — unused fields, legacy Workflow Rul
 | **Automation** | Active Workflow Rules and Process Builders (with **Flow Migration Readiness**: Easy / Medium / Hard), stacked automation on one object, multiple triggers per object, old Flow versions, inactive flows and validation rules |
 | **Code** | Old API versions (Apex, LWC, Aura), low test coverage, hardcoded IDs / URLs / emails, SOQL or DML in loops, triggers without handlers, unused Apex classes and components |
 | **Reports & UI** | Reports not run in a year, unused email templates, unused custom labels and static resources, stale dashboards |
-| **Security** | Unassigned permission sets, empty profiles, dormant users (licence waste), scheduled jobs and dashboards owned by inactive users, records owned by inactive users |
+| **Security & access** | Unused permission sets and permission set groups (no active users directly or through a group), queues and public groups with no active users (resolving nested groups and roles, flagging queues that still own records and groups used in sharing rules), empty profiles, dormant users (licence waste), scheduled jobs and dashboards owned by inactive users, records owned by inactive users |
 | **Storage** | Data and file storage use, legacy Attachments to move to Files, largest objects |
 
 ## What you get
@@ -35,7 +35,7 @@ In a `debt-audit/` folder:
 
 | File | Contents |
 |---|---|
-| `Salesforce-Tech-Debt-Report.pdf` | Cover with Org Debt Index · executive summary & charts · score method · objects with most debt · fix-first list · Workflow/Process Builder migration plan · field cleanup + before-you-delete impact sheet · code health · reports/UI · security & licences · storage · 30/60/90-day plan · coverage gaps · full appendix · disclaimer |
+| `Salesforce-Tech-Debt-Report.pdf` | Cover with Org Debt Index · executive summary & charts · score method · objects with most debt · fix-first list · Workflow/Process Builder migration plan · field cleanup + before-you-delete impact sheet · code health · reports/UI · security, access & licences · storage · 30/60/90-day plan · coverage gaps · full appendix · disclaimer |
 | `findings.csv` | Every finding with severity, object, detail, evidence, suggested action, effort, owner |
 | `summary.json` | Totals, metrics and narrative |
 | `errors.md` | Anything that failed or was only sampled |
